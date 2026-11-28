@@ -1,4 +1,3 @@
-import styles from '../../page.module.css';
 
 import {
   getPages,
@@ -7,10 +6,41 @@ import {
 
 import { notFound } from 'next/navigation';
 
-import BlogRow from '@/comp/BlogRow/BlogRow';
-import Link from 'next/link';
+import CategoryPageList from '@comp/CategoryList/CategoryList'
 
-import PageNumbers from '@pagenumbers/pageNumbers'
+import type { Metadata } from 'next';
+import { SITE_CONFIG } from '@config/site';
+
+
+
+const title = '記事一覧';
+const description =
+  'Logtsumu-blogの記事一覧です。Web開発やプログラミング、PC・ガジェットのレビュー、ゲームの検証、趣味に関する記事などを掲載しています。';
+
+export const metadata: Metadata = {
+  title,
+  description,
+
+  alternates: {
+    canonical: '/blog',
+  },
+
+  openGraph: {
+    type: 'website',
+    title,
+    description,
+    url: `${SITE_CONFIG.url}/blog`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
+  },
+
+  twitter: {
+    card: 'summary',
+    title,
+    description,
+  },
+};
+
 
 export async function generateStaticParams() {
   const pages = await getPages();
@@ -53,44 +83,24 @@ export default async function CategoryPaginatedPage({
 
   const startNum = currentPage - 2 <= 0 ? 1 : currentPage - 2
   const endPages = totalPages <= 3 ? totalPages : 3
+
+  const categoryData = {
+    id: '',
+    name: 'すべて',
+    slug: 'blog',
+    description
+  }
   
   return (
-    <div className={styles.container}>
-      <div className={styles.categoriesArea}>
-        <div className={styles.all}>
-          すべて
-        </div>
-        {categories.map((row, id) => (
-          <Link
-            key={id}
-            href={`/${row.slug}`}
-            className={styles.category}
-          >
-            {row.name}
-          </Link>
-        ))}
-      </div>
-
-      <div className={styles.pagesArea}>
-        <div className={styles.SelectCategory}>
-          すべてのブログ: {pages.totalCount}件
-        </div>
-        {pages.contents.map((row) => (
-          <div key={row.id}>
-            <BlogRow
-              pageData={row}
-            />
-          </div>
-        ))}
-      </div>
-
-      <PageNumbers
-        pageNum={currentPage}
-        startNum={startNum}
-        endNum={endPages}
-        lastNum={totalPages}
-        slug='blog'
-      />
-    </div>
+    <CategoryPageList
+      categorySlug='blog'
+      categories={categories}
+      categoryData={categoryData}
+      pages={pages}
+      pageNum={currentPage}
+      startNum={startNum}
+      totalPages={totalPages}
+      endPages={endPages}
+    />
   );
 }

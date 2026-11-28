@@ -66,11 +66,10 @@ export default function CategoryMenu({
           className={`${styles.arrow} ${open ? styles.rotate : ''}`}
         />
       </button>
-
       <div
         id="category-menu"
-        className={styles.dropdown}
-        hidden={!open}
+        className={`${styles.dropdown} ${open && `${styles.open}`}`}
+        
       >
         {categories.map(category => (
           <Link

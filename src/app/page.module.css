@@ -8,8 +8,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-top: 2rem;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .blogsArea {
@@ -28,7 +27,7 @@
   align-items: end;
   justify-content: start;
   width: 100%;
-  padding: 0 2rem;
+  padding: 0 0.75rem;
   gap: 1.5rem;
 }
 
@@ -45,8 +44,8 @@
 }
 
 .pageItem {
-  width: 200px;
-  min-height: 200px;
+  width: 240px;
+  height: 260px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -54,12 +53,72 @@
   padding: 1rem;
   border: 1px solid #1e293b;
   border-radius: 6px;
+  color: 	#e2e8f0;
+  transition:
+    color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out
+  ;
+  overflow: hidden;
+  text-decoration: none;
 }
 
 .thumbnail {
-  width: auto;
-  height: auto;
   width: 160px;
   height: 90px;
   object-fit: contain;
 }
+
+.thumbnailArea {
+  width: 160px;
+  height: 90px;
+}
+
+.slug {
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease;
+}
+
+.slug:visited {
+  color: #94a3b8;
+}
+
+.slug:hover,
+.pageItem:hover {
+  color: #38bdf8;
+  border-color: #334155;
+}
+
+.titles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.publishedArea {
+  display: flex;
+  gap: 0.5rem;
+  text-decoration: none;
+  justify-content: flex-end;
+}
+
+.publishedTitle,
+.publishedAt {
+  text-decoration: none;
+  color: 	#e2e8f0;
+}
+

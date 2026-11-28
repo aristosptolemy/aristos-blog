@@ -24,3 +24,10 @@ export interface blogPage {
   updatedAt: string;
   createdAt: string;
 }
+
+export type Pages = {
+  contents: blogPage[];
+  totalCount: number;
+  offset: number;
+  limit: number;
+};

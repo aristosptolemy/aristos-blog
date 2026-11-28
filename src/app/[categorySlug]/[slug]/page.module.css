@@ -1,38 +1,41 @@
-
-.container {
+.main {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
-  flex: 1;
 }
-
 
 .linkList {
   font-size: 1rem;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .link {
   border-radius: 6px;
   padding: 0.5rem;
-  transition: background-color 0.3s ease;
+  color: #f1f5f9;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease-in-out,
+    background-color 0.3s ease
+  ;
 }
 
 .link:hover {
   background-color: #1e293b;
+  color: #38bdf8;
 }
 
 .topArea {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-width: 0;
 }
-
-
 
 .imgArea {
   display: flex;
+  min-width: 0;
 }
 
 .img {
@@ -42,12 +45,12 @@
   object-fit: cover;
 }
 
-
 .updateArea {
   display: flex;
   justify-content: end;
   padding-right: 1rem;
   gap: 8px;
+  min-width: 0;
 }
 
 
@@ -55,19 +58,21 @@
 .content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  max-width: 1000px;
-  margin: 0 auto 1rem;
-  padding: 1rem;
-  padding-top: 0;
 }
 
 .Title {
   margin-top: 2rem;
   font-size: 1.75rem;
   font-weight: 700;
+  min-width: 0;
+  font-size: clamp(1.625rem, 1.25rem + 0.75vw, 2rem);
+  font-weight: 700;
+  padding: 8px 12px;
+  margin: 1.5rem 0 1.25rem;
+  border-bottom: 4px solid #4a78b5;
+  background-color: #00255c;
+  min-width: 0;
 }
-
 
 
 
@@ -76,8 +81,9 @@
   line-height: 1.7;
   display: flex;
   flex-direction: column;
-  flex: 1;
 }
+
+
 
 .richText h1 {
   font-size: clamp(1.625rem, 1.25rem + 0.75vw, 2rem);
@@ -87,6 +93,7 @@
   text-align: center;
   border-bottom: 4px solid #4a78b5;
   background-color: #00255c;
+  min-width: 0;
 }
 
 .richText h2 {
@@ -98,6 +105,8 @@
   margin: 1.5rem 0 1.25rem;
   border-left: 4px solid #4a78b5;
   background-color: #00255c;
+  min-width: 0;
+
 }
 
 .richText h3 {
@@ -105,71 +114,130 @@
   margin: 1.2rem 0.5rem 0.5rem 0.5rem;
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid #ddd;
+  min-width: 0;
+
 }
 
 .richText h4 {
   font-size: 1.175rem;
   margin: 1.5rem 0.75rem 0.25rem 0.75rem;
   padding: 0.25rem 0.75rem;
+  min-width: 0;
+
 }
 
 .richText h5 {
   font-size: 1rem;
+
 }
 
 .richText p {
-  margin: 0.25rem 2rem;
+  margin: 0.5rem 2rem;
+  min-width: 0;
 }
 
 .richText ul,
 .richText ol {
-  padding-left: 3rem;
-  margin-bottom: 1rem;
+  box-sizing: border-box;
+  max-width: auto;
+  padding-inline-start: 1.5em;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
+
+.richText :is(ul, ol) {
+  padding-inline-start: 1.5em;
+  box-sizing: border-box;
+
+  min-width: 0;
+}
+
+/* 第2階層以降のリスト */
+.richText :is(ul, ol) :is(ul, ol) {
+  padding-inline-start: 1em;
+  min-width: 0;
+}
+
+.richText li {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  
+}
+
 
 .richText img {
   width: 100%;
   max-width: 900px;
   height: auto;
   padding: 1rem;
+  min-width: 0;
 }
 
+
+
+
 .richText pre {
+  display: flex;
   background-color: #121212;
-  padding: 1rem;
-  border-radius: 4px;
-  overflow-x: auto;
+  border-radius: 6px;
+  overflow-x: hidden;
+  padding: 0 1rem;
+  margin: 1rem 0.5rem;
 }
+
+.richText pre code {
+  font-size: 1rem;
+  scrollbar-color: #475569 #121212;
+  scrollbar-width: thin;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+
 
 .richText figure {
   max-width: 100%;
   display: flex;
   justify-content: center;
+  min-width: 0;
 }
-
-
 
 
 /* テーブル全体 */
 .richText table {
   border-collapse: collapse;
   text-align: left;
-  margin: 0.25rem 1.5rem;
 }
+
+.richText a {
+  color: #f1f5f9;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease-in-out
+  ;
+}
+
+.richText a:hover {
+  color: #38bdf8;
+}
+
+
 
 /* セル共通 */
 .richText th,
 .richText td {
   border: 1px solid #334155;
-  vertical-align: middle;
   padding: 0.25rem 0.75rem;
   background-color: #0f172a;
   color: #e2e8f0;
+
 }
 
 .richText th p,
 .richText td p {
   margin: 0;
+  white-space: wrap;
+
 }
 
 /* ヘッダー */
@@ -178,6 +246,7 @@
   font-size: 1.125rem;
   font-weight: 600;
   color: #f8fafc;
+
 }
 
 /* 偶数行の背景 */

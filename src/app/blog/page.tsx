@@ -1,17 +1,41 @@
-import styles from './page.module.css'
+
 import {
   getPages,
   getAllCategories
 } from '@/lib/microcms';
 
-import BlogRow from '@/comp/BlogRow/BlogRow';
-import PageNumbers from '@pagenumbers/pageNumbers'
+import CategoryPageList from '@comp/CategoryList/CategoryList'
 
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { SITE_CONFIG } from '@config/site';
 
+const title = '記事一覧';
+const description =
+  'Logtsumu-blogの記事一覧です。Web開発やプログラミング、PC・ガジェットのレビュー、ゲームの検証、趣味に関する記事などを掲載しています。';
 
-export const PER_PAGE = 10;
+export const metadata: Metadata = {
+  title,
+  description,
 
+  alternates: {
+    canonical: '/blog',
+  },
+
+  openGraph: {
+    type: 'website',
+    title,
+    description,
+    url: `${SITE_CONFIG.url}/blog`,
+    siteName: SITE_CONFIG.name,
+    locale: SITE_CONFIG.locale,
+  },
+
+  twitter: {
+    card: 'summary',
+    title,
+    description,
+  },
+};
 
 export default async function Blogs() {
   const Pages = await getPages()
@@ -22,44 +46,24 @@ export default async function Blogs() {
   
   const endPages = totalPages <= 3 ? totalPages : 3
 
+  const categoryData = {
+    id: '',
+    name: 'すべて',
+    slug: 'blog',
+    description
+  }
+
   return (
-    <div className={styles.main}>
-      <div className={styles.categoriesArea}>
-        <div className={styles.all}>
-          すべて
-        </div>
-        {categories.map((row, id) => (
-          <Link
-            key={id}
-            href={`/${row.slug}`}
-            className={styles.category}
-          >
-            {row.name}
-          </Link>
-        ))}
-      </div>
-
-      <div className={styles.pagesArea}>
-        <div className={styles.SelectCategory}>
-          すべてのブログ: {Pages.totalCount}件
-        </div>
-        {Pages.contents.map((row) => (
-          <div key={row.id}>
-            <BlogRow
-              pageData={row}
-            />
-          </div>
-        ))}
-      </div>
-
-      <PageNumbers
-        pageNum={1}
-        startNum={1}
-        endNum={endPages}
-        lastNum={totalPages}
-        slug='blog'
-      />
-    </div>
+    <CategoryPageList
+      categorySlug='blog'
+      categories={categories}
+      categoryData={categoryData}
+      pages={Pages}
+      pageNum={1}
+      startNum={1}
+      totalPages={totalPages}
+      endPages={endPages}
+    />
   )
 }
 

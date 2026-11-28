@@ -1,17 +1,8 @@
 import type { Metadata } from 'next';
-
-import {
-  getAllCategories,
-  getPages
-} from '@/lib/microcms';
-
-import { notFound } from 'next/navigation';
-import styles from './page.module.css';
-import BlogRow from '@/comp/BlogRow/BlogRow';
-import Link from 'next/link';
-
-import PageNumbers from '@pagenumbers/pageNumbers';
+import { getAllCategories } from '@/lib/microcms';
 import { SITE_CONFIG } from '@config/site';
+import CategoryPageList from '@comp/CategoryList/CategoryList'
+import { getCategoryPageData } from '@lib/categoryPage'
 
 type Props = {
   params: Promise<{
@@ -78,80 +69,17 @@ export async function generateMetadata({
   };
 }
 
+
+
 export default async function CategoryPage({
   params,
 }: Props) {
   const { categorySlug } = await params;
 
-  const categories = await getAllCategories();
-  const categoryData = categories.find(
-    (row) => row.slug === categorySlug
+  const data = await getCategoryPageData(
+    categorySlug,
+    1
   );
 
-  if (!categoryData) notFound();
-
-  const pages = await getPages(categoryData.id);
-
-  const totalPages = Math.ceil(
-    pages.totalCount / pages.limit
-  );
-
-  const endPages = Math.min(totalPages, 3);
-
-  return (
-    <div className={styles.main}>
-      <nav
-        className={styles.categoriesArea}
-        aria-label="記事カテゴリ"
-      >
-        <Link
-          className={styles.category}
-          href="/blog"
-        >
-          すべて
-        </Link>
-
-        {categories.map((row) => (
-          <Link
-            key={row.id}
-            href={`/${row.slug}`}
-            className={`${styles.category} ${
-              row.slug === categorySlug
-                ? styles.selected
-                : ''
-            }`}
-            aria-current={
-              row.slug === categorySlug
-                ? 'page'
-                : undefined
-            }
-          >
-            {row.name}
-          </Link>
-        ))}
-      </nav>
-
-      <div className={styles.pagesArea}>
-        <h1 className={styles.SelectCategory}>
-          {categoryData.name}のブログ: {pages.totalCount}件
-        </h1>
-
-        {pages.contents.map((row) => (
-          <div key={row.id}>
-            <BlogRow pageData={row} />
-          </div>
-        ))}
-      </div>
-
-      {totalPages > 1 && (
-        <PageNumbers
-          pageNum={1}
-          startNum={1}
-          endNum={endPages}
-          lastNum={totalPages}
-          slug={categorySlug}
-        />
-      )}
-    </div>
-  );
+  return <CategoryPageList {...data} />;
 }

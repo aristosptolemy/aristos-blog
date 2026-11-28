@@ -12,6 +12,12 @@
   object-fit: contain;
 }
 
+.thumbnailArea {
+  min-width: 160px;
+  width: 160px;
+  height: 90px;
+}
+
 .categoryNameArea {
   display: flex;
   gap: 1rem;
@@ -29,26 +35,43 @@
   padding: 1rem;
   border: 1px solid #1e293b;
   border-radius: 6px;
-  text-decoration: none;
   color: #f1f5f9;
-  transition: background-color 0.3s ease;
+  transition:
+    color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out
+  ;
+  text-decoration: none;
 }
 
-.pageItem:hover {
-  background-color: #1e293b;
+.pageItem:hover,
+.pageItem:focus-visible {
+  color: #38bdf8;
+  border-color: #334155;
 }
 
 .titleArea {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   width: 100%;
 }
 
-.createdAt {
-  margin-left: 1rem;
-}
 
 .title {
-  font-size: 1.25rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.publishedArea {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.publishedTitle,
+.createdAt {
+  color: 	#e2e8f0;
 }

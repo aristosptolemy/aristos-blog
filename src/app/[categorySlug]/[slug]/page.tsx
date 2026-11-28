@@ -193,7 +193,6 @@ export default async function Page({
         </div>
       </article>
       <CommentWrapper id={page.id} />
-
     </div>
   )
 }
