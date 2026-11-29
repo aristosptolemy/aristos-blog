@@ -1,7 +1,7 @@
 // src/lib/microcms.ts
 import { cache } from 'react';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
-import { blogPage, Category } from '@/types/microcmsType';
+import { blogPage, Category, ColorTheme } from '@/types/microcmsType';
 
 export type pages = {
   contents: blogPage[];
@@ -209,3 +209,15 @@ export const getPostBySlug = cache(async (slug: string): Promise<blogPage | null
 
   return data.contents[0] ?? null;
 });
+
+export const getAllColors = cache(async () => {
+  return fetchMicroCMS<{
+    contents: ColorTheme[]
+    totalCount: number
+    offset: number
+    limit: number
+  }>('color-themes', {
+    orders: 'index',
+    limit: 100
+  })
+})

@@ -10,6 +10,14 @@ import Side from '@side/Side'
 
 import { SITE_CONFIG } from '@config/site';
 
+import { JetBrains_Mono } from 'next/font/google'
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-code',
+  display: 'swap'
+})
+
 
 export const dynamic = 'force-dynamic';
 
@@ -39,7 +47,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="ja"
+      className={`${geistSans.variable} ${geistMono.variable} ${jetbrainsMono.variable}`}
+
+    >
       <body>
         <AppRouterCacheProvider>
           <Header/>

@@ -9,6 +9,11 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 import { SITE_CONFIG } from '@config/site';
 
+import ColorPalette from '@comp/ColorPalette/ColorPalette'
+
+import RichText from '@comp/RichText/RichText'
+
+
 type Props = {
   params: Promise<{
     categorySlug: string;
@@ -88,7 +93,7 @@ export default async function Page({
 
   const { categorySlug, slug } = await params;
   const page = await getPostBySlug(slug);
-  
+
 
   if (!page) {
     notFound();
@@ -180,17 +185,17 @@ export default async function Page({
         <h1 className={styles.Title}>
           {page.title}
         </h1>
-        
+
         <div className={styles.ContentArea}>
           {page.content && (
-            <div
-              className={styles.richText}
-              dangerouslySetInnerHTML={{
-                __html: page.content,
-              }}
-            />
+            <RichText content={page.content} />
           )}
         </div>
+
+        {slug == 'web-color-palette' && (
+          <ColorPalette/>
+        )}
+        
       </article>
       <CommentWrapper id={page.id} />
     </div>

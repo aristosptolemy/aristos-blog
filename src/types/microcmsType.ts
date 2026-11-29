@@ -31,3 +31,43 @@ export type Pages = {
   offset: number;
   limit: number;
 };
+
+
+export type ThemeColors = {
+  fieldId: 'themeColors'
+
+  background: string
+  surface: string
+  surfaceRaised: string
+
+  hover: string
+  selected: string
+  border: string
+
+  text: string
+  textSecondary: string
+  textMuted: string
+
+  accent: string
+  accentHover: string
+  onAccent: string
+
+  success: string
+  warning: string
+  error: string
+  info: string
+}
+
+export type ColorTheme = {
+  id: string
+  createdAt: string
+  updatedAt: string
+  publishedAt: string
+  revisedAt: string
+
+  name: string
+  slug: string
+  description: string
+  mode: ('Dark' | 'Light')[]
+  themeColors: ThemeColors
+}
