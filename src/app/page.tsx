@@ -36,8 +36,6 @@ const adDatas: Ad[] = [
 export default async function Home() {
   const categoryPages = await getTopCategorySections()
 
-  console.log(categoryPages)
-
   return (
     <div className={styles.page}>
       <div className={styles.category}>
