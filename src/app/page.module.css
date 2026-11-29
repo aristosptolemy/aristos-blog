@@ -19,6 +19,7 @@
   gap: 1rem;
   border-bottom: 1px solid #1e293b;
   padding: 0.5rem;
+  padding-bottom: 1rem;
 }
 
 
@@ -36,11 +37,11 @@
   font-weight: 700;
 }
 
-.pages {
+.pages, .pagesSP {
   display: flex;
   flex-wrap: wrap;
   width: 100%;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 .pageItem {
@@ -127,3 +128,20 @@
   margin-top: 2rem;
 }
 
+@media (min-Width: 860px) {
+  .pagesSP {
+    display: none;
+  }
+}
+
+
+@media (max-Width: 859px) {
+  .pages {
+    display: none;
+  }
+}
+
+.blogRow {
+  display: flex;
+  width: 100%;
+}

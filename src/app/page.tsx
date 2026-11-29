@@ -10,6 +10,7 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 import ResponsiveAd, {type Ad} from '@ad/ResponsiveAd'
 
+import BlogRow from '@/comp/BlogRow/BlogRow';
 
 const adDatas: Ad[] = [
   {
@@ -35,6 +36,8 @@ const adDatas: Ad[] = [
 export default async function Home() {
   const categoryPages = await getTopCategorySections()
 
+  console.log(categoryPages)
+
   return (
     <div className={styles.page}>
       <div className={styles.category}>
@@ -52,6 +55,16 @@ export default async function Home() {
                 記事一覧へ
                 <ArrowForwardIosIcon sx={{ fontSize: '1.25rem' }}/>
               </a>
+            </div>
+
+            <div
+              className={styles.pagesSP}
+            >
+              {row.posts.slice(0, 5).map((page) => (
+                <article className={styles.blogRow} key={page.id}>
+                  <BlogRow pageData={page} />
+                </article>
+              ))}
             </div>
 
             <div className={styles.pages}>

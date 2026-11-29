@@ -1,5 +1,7 @@
-.mainArea {
+.main {
+  width: 100%;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 1.5rem;
 }
@@ -31,6 +33,7 @@
 .pageItem {
   height: 120px;
   display: flex;
+  width: 100%;
   gap: 1rem;
   padding: 1rem;
   border: 1px solid #1e293b;

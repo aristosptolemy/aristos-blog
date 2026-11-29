@@ -35,8 +35,6 @@ export default function ResponsiveAd({ ads }: Props) {
       pathname.startsWith(`${path}/`)
   );
 
-  console.log(isExcluded)
-
   // 一度選択した広告を保持
   const lockedAd = useRef<Ad | null>(null);
 
