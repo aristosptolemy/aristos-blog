@@ -1,4 +1,5 @@
-import Link from 'next/link'
+/* eslint-disable @next/next/no-html-link-for-pages */
+
 import styles from './Header.module.css'
 import { getAllCategories } from '@lib/microcms'
 import HeaderNav from './HeaderNav'
@@ -9,9 +10,9 @@ export default async function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.logo}>
+        <a href="/" className={styles.logo}>
           Logtsumu-blog
-        </Link>
+        </a>
 
         <HeaderNav categories={categories} />
       </div>

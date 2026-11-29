@@ -1,6 +1,7 @@
 .main {
   display: flex;
   flex-direction: column;
+  gap: 4rem;
 }
 
 .linkList {
@@ -71,7 +72,6 @@
   background-color: #00255c;
   min-width: 0;
 }
-
 
 
 

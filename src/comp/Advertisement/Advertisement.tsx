@@ -1,85 +1,103 @@
-'use client'
+'use client';
 
-import { useEffect, useRef } from 'react'
-import Script from 'next/script'
-import styles from './Advertisement.module.css'
+import { useEffect, useRef } from 'react';
 
-type AdMaxRequest = {
-  admax_id: string
-  type: 'banner' | 'switch'
-}
+type AdMaxEntry = {
+  admax_id: string;
+  type: 'banner';
+};
 
 declare global {
   interface Window {
-    admaxads?: AdMaxRequest[]
+    admaxads?: AdMaxEntry[];
   }
 }
 
 type Props = {
-  adId: string
-  width: number
-  height: number
-}
+  adId: string;
+  width: number;
+  height: number;
+};
 
 export default function Advertisement({
   adId,
   width,
-  height
+  height,
 }: Props) {
-  const initialized = useRef(false)
-  const isDev = process.env.NODE_ENV === 'development'
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isDev) return
-    if (initialized.current) return
+    const container = ref.current;
 
-    window.admaxads = window.admaxads || []
+    if (!container) return;
 
-    window.admaxads.push({
+    // 広告要素の生成
+    const ad = document.createElement('div');
+
+    ad.className = 'admax-ads';
+    ad.dataset.admaxId = adId;
+    ad.style.display = 'inline-block';
+    ad.style.width = `${width}px`;
+    ad.style.height = `${height}px`;
+
+    container.appendChild(ad);
+
+    const script = document.createElement('script');
+
+    script.src = 'https://adm.shinobi.jp/st/t.js';
+    script.async = true;
+    script.charset = 'utf-8';
+
+    const entry: AdMaxEntry = {
       admax_id: adId,
-      type: 'banner'
-    })
+      type: 'banner',
+    };
 
-    initialized.current = true
-  }, [adId, isDev])
+    // Strict Modeによる即時クリーンアップを考慮
+    const timer = window.setTimeout(() => {
+      window.admaxads ??= [];
+
+      window.admaxads.push(entry);
+
+
+      script.onload = () => {
+        console.log('[AdMax] 読み込み成功:', adId);
+      };
+
+      script.onerror = () => {
+        console.error('[AdMax] 読み込み失敗:', adId);
+      };
+
+      container.appendChild(script);
+    }, 100);
+
+    return () => {
+      window.clearTimeout(timer);
+
+      // 自分が登録した広告情報のみ削除
+      if (Array.isArray(window.admaxads)) {
+        const index = window.admaxads.indexOf(entry);
+
+        if (index !== -1) {
+          window.admaxads.splice(index, 1);
+        }
+      }
+
+      script.remove();
+      ad.remove();
+    };
+  }, [adId, width, height]);
 
   return (
-    <div className={styles.container}>
-      <span className={styles.label}>広告</span>
-
-      {isDev ? (
-        <div
-          className={styles.placeholder}
-          style={{ width, height }}
-        >
-          AD {width} × {height}
-        </div>
-      ) : (
-        <>
-          <div
-            className="admax-ads"
-            data-admax-id={adId}
-            style={{
-              display: 'inline-block',
-              width,
-              height
-            }}
-          />
-
-          <Script
-            id="admax-script"
-            src="https://adm.shinobi.jp/st/t.js"
-            strategy="afterInteractive"
-          />
-        </>
-      )}
-    </div>
-  )
+    <div
+      ref={ref}
+      style={{
+        width,
+        height,
+      }}
+    />
+  );
 }
-
-
-
-
 
 
 

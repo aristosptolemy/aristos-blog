@@ -1,5 +1,4 @@
 import styles from './page.module.css'
-import Link from 'next/link';
 import Image from 'next/image';
 
 import type { blogPage } from '@/types/microcmsType'
@@ -14,7 +13,7 @@ export default function BlogRow({
 }: BlogRow) {
   return (
     <article className={styles.main}>
-      <Link
+      <a
         className={styles.pageItem}
         href={`/${pageData.category.slug}/${pageData.slug}`}
       >
@@ -46,7 +45,7 @@ export default function BlogRow({
           </div>
           <h3 className={styles.title}>{pageData.title}</h3>
         </div>
-      </Link>
+      </a>
     </article>
   )
 }

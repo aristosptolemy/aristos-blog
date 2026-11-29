@@ -1,7 +1,8 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
-import Link from 'next/link'
+//import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import MenuIcon from '@mui/icons-material/Menu'
@@ -77,28 +78,28 @@ export default function HeaderNav({ categories }: Props) {
           }
         }}
       >
-        <Link
+        <a
           href="/blog"
           className={styles.link}
         >
           Blog
-        </Link>
+        </a>
 
         <CategoryMenu categories={categories} />
 
-        <Link
+        <a
           href="/about"
           className={styles.link}
         >
           About
-        </Link>
+        </a>
 
-        <Link
+        <a
           href="/contact"
           className={styles.link}
         >
           Contact
-        </Link>
+        </a>
 
         <a
           href="https://github.com/aristosptolemy"

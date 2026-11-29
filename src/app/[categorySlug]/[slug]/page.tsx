@@ -13,6 +13,34 @@ import ColorPalette from '@comp/ColorPalette/ColorPalette'
 
 import RichText from '@comp/RichText/RichText'
 
+import ResponsiveAd, {type Ad} from '@ad/ResponsiveAd'
+
+
+const adDatas: Ad[] = [
+  {
+    id: '0148654ac25f07f917555c1d2c92fffa',
+    width: 728,
+    height: 90,
+    device: 'pc',
+  },
+  {
+    id: '5bb9d2b6c05a676f52365b7e2f6c572b',
+    width: 300,
+    height: 250,
+    device: 'pc',
+  },
+  {
+    id: '795ed5af4a8256552c601e8827fcb9b6',
+    width: 320,
+    height: 50,
+    device: 'mobile',
+  },
+]
+
+
+
+
+
 
 type Props = {
   params: Promise<{
@@ -197,6 +225,13 @@ export default async function Page({
         )}
         
       </article>
+
+      <div className={styles.PCADArea}>
+        <ResponsiveAd
+          ads={adDatas}
+        />
+      </div>
+
       <CommentWrapper id={page.id} />
     </div>
   )

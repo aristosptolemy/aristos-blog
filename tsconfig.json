@@ -27,7 +27,7 @@
       "@lib/*": ["./src/lib/*"],
       "@comp/*": ["./src/comp/*"],
       "@config/*": ["./src/app/config/*"],
-      "@ad/*": ["./src/comp/Advertisement/*"]
+      "@ad/*": ["./src/comp/ResponsiveAd/*"]
     }
   },
   "include": [

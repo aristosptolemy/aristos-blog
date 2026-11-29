@@ -1,10 +1,10 @@
+
 import styles from './page.module.css'
 import Image from 'next/image';
-import Link from "next/link";
 import { getTopCategorySections } from '@/lib/microcms';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
-import Advertisement from '@ad/Advertisement'
+import ResponsiveAd from '@ad/ResponsiveAd'
 
 import {
   name,
@@ -36,7 +36,7 @@ export default async function Side() {
       </div>
       <div className={styles.categories}>
         {categoryPages.map((row) => (
-          <Link
+          <a
             key={row.id}
             href={`/${row.slug}`}
             className={styles.categoryLink}
@@ -46,14 +46,19 @@ export default async function Side() {
               <div>({row.count})</div>
             </div>
             <ArrowForwardIosIcon/>
-          </Link>
+          </a>
         ))}
       </div>
-      <div>
-        <Advertisement
-          adId="fd690341df50d566e4fc0b6fe19ee749"
-          width={160}
-          height={600}
+      <div className={styles.PCADArea}>
+        <ResponsiveAd
+          ads={[
+            {
+              id: "fd690341df50d566e4fc0b6fe19ee749",
+              width: 160,
+              height: 600,
+              device: 'pc',
+            }
+          ]}
         />
       </div>
     </aside>

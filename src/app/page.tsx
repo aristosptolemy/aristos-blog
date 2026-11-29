@@ -1,4 +1,4 @@
-import Link from "next/link";
+//import Link from "next/link";
 import styles from "./page.module.css";
 import {
   getTopCategorySections
@@ -8,6 +8,29 @@ import Image from 'next/image'
 
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
+import ResponsiveAd, {type Ad} from '@ad/ResponsiveAd'
+
+
+const adDatas: Ad[] = [
+  {
+    id: '0148654ac25f07f917555c1d2c92fffa',
+    width: 728,
+    height: 90,
+    device: 'pc',
+  },
+  {
+    id: '5bb9d2b6c05a676f52365b7e2f6c572b',
+    width: 300,
+    height: 250,
+    device: 'pc',
+  },
+  {
+    id: '795ed5af4a8256552c601e8827fcb9b6',
+    width: 320,
+    height: 50,
+    device: 'mobile',
+  },
+]
 
 export default async function Home() {
   const categoryPages = await getTopCategorySections()
@@ -22,19 +45,19 @@ export default async function Home() {
           >
             <div className={styles.categoryNameArea}>
               <h2 className={styles.categoryName}>{row.name}</h2>
-              <Link
+              <a
                 className={styles.slug}
                 href={`/${row.slug}`}
               >
                 記事一覧へ
                 <ArrowForwardIosIcon sx={{ fontSize: '1.25rem' }}/>
-              </Link>
+              </a>
             </div>
 
             <div className={styles.pages}>
               {row.posts.slice(0, 5).map((page) => (
                 <article key={page.id}>
-                  <Link
+                  <a
                     className={styles.pageItem}
                     href={`/${row.slug}/${page.slug}`}
                   >
@@ -67,12 +90,18 @@ export default async function Home() {
                         </time>
                       </div>
                     </div>
-                  </Link>
+                  </a>
                 </article>
               ))}
             </div>
           </section>
         ))}
+      </div>
+
+      <div className={styles.PCADArea}>
+        <ResponsiveAd
+          ads={adDatas}
+        />
       </div>
     </div>
   );
