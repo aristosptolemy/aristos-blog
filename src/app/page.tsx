@@ -12,6 +12,8 @@ import ResponsiveAd, {type Ad} from '@ad/ResponsiveAd'
 
 import BlogRow from '@/comp/BlogRow/BlogRow';
 
+import { Fragment } from 'react';
+
 const adDatas: Ad[] = [
   {
     id: '0148654ac25f07f917555c1d2c92fffa',
@@ -40,7 +42,7 @@ export default async function Home() {
     <div className={styles.page}>
       <div className={styles.category}>
         {categoryPages.map((row) => (
-          <>
+          <Fragment key={row.id}>
             {row.posts.length !== 0 && (
               <section
                 key={row.id}
@@ -109,7 +111,7 @@ export default async function Home() {
                 </div>
               </section>
             )}
-          </>
+          </Fragment>
         ))}
       </div>
 

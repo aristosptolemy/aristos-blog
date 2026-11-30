@@ -60,13 +60,13 @@ export default function Advertisement({
       window.admaxads.push(entry);
 
 
-      script.onload = () => {
-        console.log('[AdMax] 読み込み成功:', adId);
-      };
+      // script.onload = () => {
+      //   console.log('[AdMax] 読み込み成功:', adId);
+      // };
 
-      script.onerror = () => {
-        console.error('[AdMax] 読み込み失敗:', adId);
-      };
+      // script.onerror = () => {
+      //   console.error('[AdMax] 読み込み失敗:', adId);
+      // };
 
       container.appendChild(script);
     }, 100);

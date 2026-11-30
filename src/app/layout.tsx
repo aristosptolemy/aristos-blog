@@ -12,6 +12,8 @@ import { SITE_CONFIG } from '@config/site';
 
 import { JetBrains_Mono } from 'next/font/google'
 
+import OverlayAd from '@comp/Adoverlay/OverlayAd'
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-code',
@@ -60,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className={styles.main}>{children}</main>
           </div>
           <Footer/>
+          <OverlayAd/>
         </AppRouterCacheProvider>
       </body>
     </html>
