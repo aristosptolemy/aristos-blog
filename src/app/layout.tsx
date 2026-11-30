@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-sync-scripts */
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -11,8 +13,6 @@ import Side from '@side/Side'
 import { SITE_CONFIG } from '@config/site';
 
 import { JetBrains_Mono } from 'next/font/google'
-
-import OverlayAd from '@comp/Adoverlay/OverlayAd'
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main className={styles.main}>{children}</main>
           </div>
           <Footer/>
-          <OverlayAd/>
+          <script src="https://adm.shinobi.jp/s/f7aba89fa8efce3f6ef9277357ac57db"></script>
         </AppRouterCacheProvider>
       </body>
     </html>

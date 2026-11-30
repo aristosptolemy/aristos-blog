@@ -6,11 +6,14 @@ import styles from './ResponsiveAd.module.css';
 
 import { usePathname } from 'next/navigation';
 
+
+
 export type Ad = {
   id: string;
   width: number;
   height: number;
   device: 'pc' | 'mobile' | 'all';
+  adtype: 'banner' | 'overlay'
 };
 
 type Props = {
@@ -100,6 +103,7 @@ export default function ResponsiveAd({ ads }: Props) {
         >
           <Advertisement
             adId={selectedAd.id}
+            adtype={selectedAd.adtype}
             width={selectedAd.width}
             height={selectedAd.height}
           />

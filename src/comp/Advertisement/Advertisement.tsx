@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 type AdMaxEntry = {
   admax_id: string;
-  type: 'banner';
+  type: 'banner' | 'overlay';
 };
 
 declare global {
@@ -15,12 +15,14 @@ declare global {
 
 type Props = {
   adId: string;
+  adtype: 'banner' | 'overlay';
   width: number;
   height: number;
 };
 
 export default function Advertisement({
   adId,
+  adtype,
   width,
   height,
 }: Props) {
@@ -50,7 +52,7 @@ export default function Advertisement({
 
     const entry: AdMaxEntry = {
       admax_id: adId,
-      type: 'banner',
+      type: adtype,
     };
 
     // Strict Modeによる即時クリーンアップを考慮
@@ -60,13 +62,13 @@ export default function Advertisement({
       window.admaxads.push(entry);
 
 
-      // script.onload = () => {
-      //   console.log('[AdMax] 読み込み成功:', adId);
-      // };
+      script.onload = () => {
+        console.log('[AdMax] 読み込み成功:', adId);
+      };
 
-      // script.onerror = () => {
-      //   console.error('[AdMax] 読み込み失敗:', adId);
-      // };
+      script.onerror = () => {
+        console.error('[AdMax] 読み込み失敗:', adId);
+      };
 
       container.appendChild(script);
     }, 100);

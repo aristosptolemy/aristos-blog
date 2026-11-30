@@ -57,6 +57,7 @@ export default async function Side() {
               width: 160,
               height: 600,
               device: 'pc',
+              adtype: 'banner'
             }
           ]}
         />
