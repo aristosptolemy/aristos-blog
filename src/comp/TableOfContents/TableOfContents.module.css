@@ -1,0 +1,37 @@
+.toc {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-block: 1.5rem;
+  max-width: 600px;
+  min-width: 310px;
+  margin: auto;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.list li {
+  margin-block: 0.5rem;
+  color: #94a3b8;
+}
+
+.list a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.list a:hover {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+

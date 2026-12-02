@@ -17,6 +17,9 @@ import ResponsiveAd, {type Ad} from '@ad/ResponsiveAd'
 
 import { AdsDatas } from '@lib/Ads'
 
+import { generateToc } from '@/lib/generateToc';
+import TableOfContents from '@comp/TableOfContents/TableOfContents';
+
 
 
 const adDatas: Ad[] = AdsDatas
@@ -115,6 +118,8 @@ export default async function Page({
     notFound();
   }
 
+  const { html, toc } = generateToc(page.content ?? '');
+
   const lastUpdate = new Date(page.updatedAt).toLocaleDateString('ja-JP', {
     timeZone: 'Asia/Tokyo',
     year: 'numeric',
@@ -197,6 +202,8 @@ export default async function Page({
         <h1 className={styles.Title}>
           {page.title}
         </h1>
+
+        <TableOfContents toc={toc} />
 
         <div className={styles.ContentArea}>
           {page.content && (

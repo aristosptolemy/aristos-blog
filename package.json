@@ -16,6 +16,7 @@
     "@mui/material": "^9.5.0",
     "@mui/material-nextjs": "^9.5.0",
     "@opennextjs/cloudflare": "^1.20.18",
+    "cheerio": "^1.2.0",
     "firebase": "^13.4.0",
     "html-react-parser": "^6.1.10",
     "microcms-js-sdk": "^3.6.0",
