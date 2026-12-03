@@ -23,6 +23,7 @@ export interface blogPage {
   publishedAt: string;
   updatedAt: string;
   createdAt: string;
+  products?: Product[];
 }
 
 export type Pages = {
@@ -71,3 +72,13 @@ export type ColorTheme = {
   mode: ('Dark' | 'Light')[]
   themeColors: ThemeColors
 }
+
+export type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string;
+  rakutenAd?: string;
+  amazonAd?: string;
+  yahooAd?: string;
+};

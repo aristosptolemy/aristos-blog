@@ -203,11 +203,17 @@ export default async function Page({
           {page.title}
         </h1>
 
+        {(page.products?.length ?? 0) > 0 && (
+          <p className={styles.affiliateNotice}>
+            本記事にはアフィリエイト広告が含まれています。
+          </p>
+        )}
+
         <TableOfContents toc={toc} />
 
         <div className={styles.ContentArea}>
           {page.content && (
-            <RichText content={page.content} />
+            <RichText content={page.content} products={page.products} />
           )}
         </div>
 

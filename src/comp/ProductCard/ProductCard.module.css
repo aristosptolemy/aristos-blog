@@ -1,0 +1,83 @@
+.container {
+  width: 100%;
+  max-width: 550px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.ads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.adItem {
+  padding: 1rem;
+  min-width: 0;
+
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+
+.shopName {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.adContent {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+
+.adContent a img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 180px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.adContent img[width="1"][height="1"] {
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.container .description {
+  margin: 0.75rem 0;
+  padding: 0;
+  text-indent: 0;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}

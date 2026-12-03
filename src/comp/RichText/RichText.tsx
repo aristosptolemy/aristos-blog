@@ -8,16 +8,43 @@ import parse, {
 import { textContent } from 'domutils'
 
 import CodeCopy from '@comp/CodeCopy/CodeCopy'
+import ProductCard, { type Product } from '@comp/ProductCard/ProductCard'
+
 import styles from './RichText.module.css'
 
 type Props = {
   content: string
+  products?: Product[]
 }
 
-export default function RichText({ content }: Props) {
+export default function RichText({
+  content,
+  products = []
+}: Props) {
   const options: HTMLReactParserOptions = {
     replace: node => {
       if (!(node instanceof Element)) return
+
+      // 商品カードを検出
+      if (node.name === 'p') {
+        const text = textContent(node).trim()
+
+        const match = text.match(
+          /^\[product:([a-zA-Z0-9_-]+)\]$/
+        )
+
+        if (match) {
+          const slug = match[1]
+
+          const product = products.find(
+            product => product.slug === slug
+          )
+
+          if (product) {
+            return <ProductCard product={product} />
+          }
+        }
+      }
 
       // コードブロックを検出
       if (node.name === 'pre') {
