@@ -4,7 +4,7 @@ import {
   getTopCategorySections
 } from '@/lib/microcms';
 
-import Image from 'next/image'
+//import Image from 'next/image'
 
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
@@ -15,6 +15,8 @@ import BlogRow from '@/comp/BlogRow/BlogRow';
 import { Fragment } from 'react';
 
 import { AdsDatas } from '@lib/Ads'
+
+import Thumbnail from '@comp/Thumbnail/Thumbnail'
 
 
 export default async function Home() {
@@ -59,14 +61,15 @@ export default async function Home() {
                         href={`/${row.slug}/${page.slug}`}
                       >
                         <div className={styles.thumbnailArea}>
-                          <Image
+                          <Thumbnail page={page}/>
+                          {/* <Image
                             src={page.eyecatch.url}
                             alt=""
                             width={page.eyecatch.width}
                             height={page.eyecatch.height}
                             className={styles.thumbnail}
                             unoptimized
-                          />                      
+                          />                    */}
                         </div>
                         
                         <div className={styles.titles}>

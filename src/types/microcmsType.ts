@@ -24,6 +24,8 @@ export interface blogPage {
   updatedAt: string;
   createdAt: string;
   products?: Product[];
+  thumbnailLabel?: string;
+  thumbnailLabelColor?: string;
 }
 
 export type Pages = {

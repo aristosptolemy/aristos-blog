@@ -1,5 +1,6 @@
 import styles from './page.module.css'
-import Image from 'next/image';
+//import Image from 'next/image';
+import Thumbnail from '@comp/Thumbnail/Thumbnail'
 
 import type { blogPage } from '@/types/microcmsType'
 
@@ -19,14 +20,15 @@ export default function BlogRow({
         href={`/${pageData.category.slug}/${pageData.slug}`}
       >
         <div className={styles.thumbnailArea}>
-          <Image
+          <Thumbnail page={pageData}/>
+          {/* <Image
             src={pageData.eyecatch.url}
             alt=""
             width={pageData.eyecatch.width}
             height={pageData.eyecatch.height}
             className={styles.thumbnail}
             unoptimized
-          />
+          /> */}
         </div>
         
         <div className={styles.titleArea}>

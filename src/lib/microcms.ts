@@ -88,7 +88,7 @@ export const getPages = cache(async (
 ): Promise<pages> => {
   const offset = (page - 1) * limit;
   const queries: Record<string, string | number> = {
-    fields: 'id,title,publishedAt,category,eyecatch,createdAt,slug',
+    fields: 'id,title,publishedAt,category,eyecatch,createdAt,slug,',
     limit,
     offset,
     orders: '-publishedAt',
@@ -131,7 +131,7 @@ export const getAllPages = cache(async (): Promise<SitemapPage[]> => {
       limit,
       offset,
       depth: 1,
-      fields: 'slug,updatedAt,category.slug',
+      fields: 'slug,updatedAt,category.slug,thumbnailLabel,thumbnailLabelColor',
       orders: 'createdAt',
     });
 
@@ -182,7 +182,7 @@ export const getTopCategorySections = cache(async (): Promise<CategoryPages[]> =
       const data = await fetchMicroCMS<{ contents: blogPage[] }>(
         'blogs',
         {
-          fields: 'id,title,publishedAt,category,eyecatch,slug',
+          fields: 'id,title,publishedAt,category,eyecatch,slug,thumbnailLabel,thumbnailLabelColor',
           filters: `category[equals]${cat.id}`,
           limit: BlogLimit,
           orders: '-publishedAt',
