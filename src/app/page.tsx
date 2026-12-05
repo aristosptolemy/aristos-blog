@@ -37,8 +37,9 @@ export default async function Home() {
                   <a
                     className={styles.slug}
                     href={`/${row.slug}`}
+                    aria-label={`${row.name}の記事一覧`}
                   >
-                    記事一覧へ
+                    もっと見る
                     <ArrowForwardIosIcon sx={{ fontSize: '1.25rem' }}/>
                   </a>
                 </div>
@@ -46,7 +47,7 @@ export default async function Home() {
                 <div
                   className={styles.pagesSP}
                 >
-                  {row.posts.slice(0, 5).map((page) => (
+                  {row.posts.slice(0, 4).map((page) => (
                     <article className={styles.blogRow} key={page.id}>
                       <BlogRow pageData={page} />
                     </article>
@@ -54,7 +55,7 @@ export default async function Home() {
                 </div>
 
                 <div className={styles.pages}>
-                  {row.posts.slice(0, 5).map((page) => (
+                  {row.posts.slice(0, 4).map((page) => (
                     <article key={page.id}>
                       <a
                         className={styles.pageItem}
@@ -62,14 +63,6 @@ export default async function Home() {
                       >
                         <div className={styles.thumbnailArea}>
                           <Thumbnail page={page}/>
-                          {/* <Image
-                            src={page.eyecatch.url}
-                            alt=""
-                            width={page.eyecatch.width}
-                            height={page.eyecatch.height}
-                            className={styles.thumbnail}
-                            unoptimized
-                          />                    */}
                         </div>
                         
                         <div className={styles.titles}>

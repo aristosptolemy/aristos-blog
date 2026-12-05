@@ -1,6 +1,11 @@
 import styles from './page.module.css'
 import type { Metadata } from 'next';
-import { getPostBySlug } from '@/lib/microcms';
+import {
+  getPostBySlug,
+  getLatestPages,
+} from '@/lib/microcms';
+
+
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 
@@ -20,8 +25,10 @@ import { AdsDatas } from '@lib/Ads'
 import { generateToc } from '@/lib/generateToc';
 import TableOfContents from '@comp/TableOfContents/TableOfContents';
 
+import BlogRow from '@/comp/BlogRow/BlogRow';
 
 
+import { Fragment } from 'react';
 const adDatas: Ad[] = AdsDatas
 
 
@@ -165,6 +172,9 @@ export default async function Page({
     inLanguage: 'ja',
   };
 
+  const pages = await getLatestPages(page.category.id, page.id)
+  console.log(pages)
+
   return (
     <div className={styles.main}>
       <script
@@ -222,6 +232,20 @@ export default async function Page({
         )}
         
       </article>
+
+      {pages.length !== 0 && (
+        <section aria-labelledby="related-heading" className={styles.RelatedArticles}>
+          <h2 id="related-heading">関連記事</h2>
+          <ul className={styles.list}>
+            {pages.map((row) => (
+              <li key={row.id}>
+                <BlogRow pageData={row} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
 
       <div className={styles.PCADArea}>
         <ResponsiveAd

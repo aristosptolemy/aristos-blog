@@ -1,7 +1,7 @@
 // src/lib/microcms.ts
 import { cache } from 'react';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
-import { blogPage, Category, ColorTheme } from '@/types/microcmsType';
+import { blogPage, Category, ColorTheme, MicroCMSImage } from '@/types/microcmsType';
 
 export type pages = {
   contents: blogPage[];
@@ -221,3 +221,61 @@ export const getAllColors = cache(async () => {
     limit: 100
   })
 })
+
+export type LatestPages = {
+  id: string;
+  title: string;
+  publishedAt: string;
+  category: Category;
+  eyecatch: MicroCMSImage;
+  slug: string;
+  description: string;
+  updatedAt: string;
+  createdAt: string;
+  thumbnailLabel?: string;
+  thumbnailLabelColor?: string;
+}
+
+export const getLatestPages = cache(
+  async (categoryId: string, currentId: string, excludeId?: string, limit = 4): Promise<LatestPages[]> => {
+    const res = await fetchMicroCMS<{ contents: LatestPages[] }>('blogs', {
+      limit,
+      depth: 1,
+      filters: `category[equals]${categoryId}[and]id[not_equals]${currentId}`,
+      fields: 'id,title,publishedAt,category,eyecatch,slug,thumbnailLabel,thumbnailLabelColor',
+      orders: '-publishedAt',
+      ...(excludeId && { filters: `id[not_equals]${excludeId}` }),
+    });
+
+    return res.contents;
+  },
+);
+
+
+export const getPageCategorySections = cache(async (): Promise<CategoryPages[]> => {
+  const categoriesWithCount = await getCategoriesWithCount();
+
+  return Promise.all(
+    categoriesWithCount.map(async (cat) => {
+      if (cat.count === 0) {
+        return { ...cat, posts: [], limit: BlogLimit };
+      }
+
+      const data = await fetchMicroCMS<{ contents: blogPage[] }>(
+        'blogs',
+        {
+          fields: 'id,title,publishedAt,category,eyecatch,slug,thumbnailLabel,thumbnailLabelColor',
+          filters: `category[equals]${cat.id}`,
+          limit: 4,
+          orders: '-publishedAt',
+        }
+      );
+
+      return {
+        ...cat,
+        posts: data.contents,
+        limit: 4,
+      };
+    })
+  );
+});

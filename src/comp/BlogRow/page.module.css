@@ -65,7 +65,6 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow-wrap: anywhere;
-  text-decoration: underline;
 }
 
 .publishedArea {
