@@ -8,7 +8,8 @@ import parse, {
 import { textContent } from 'domutils'
 
 import CodeCopy from '@comp/CodeCopy/CodeCopy'
-import ProductCard, { type Product } from '@comp/ProductCard/ProductCard'
+import type { Product } from '@/types/microcmsType'
+import ProductCard from '@comp/ProductCard/ProductCard'
 
 import styles from './RichText.module.css'
 
