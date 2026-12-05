@@ -21,14 +21,6 @@ export default function BlogRow({
       >
         <div className={styles.thumbnailArea}>
           <Thumbnail page={pageData}/>
-          {/* <Image
-            src={pageData.eyecatch.url}
-            alt=""
-            width={pageData.eyecatch.width}
-            height={pageData.eyecatch.height}
-            className={styles.thumbnail}
-            unoptimized
-          /> */}
         </div>
         
         <div className={styles.titleArea}>

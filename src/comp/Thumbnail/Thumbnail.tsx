@@ -8,7 +8,8 @@ interface BlogRow {
 }
 
 export default function Thumbnail({ page }: BlogRow) {
-  const { eyecatch, thumbnailLabel } = page
+  const { eyecatch, thumbnailLabel, thumbnailLabelColor } = page
+  console.log(page)
 
   // 1200x630 の比率(約1.9:1)のまま縮小して取得
   const src = `${eyecatch.url}?w=320&h=168`
@@ -24,7 +25,7 @@ export default function Thumbnail({ page }: BlogRow) {
         unoptimized
       />
       {thumbnailLabel && (
-        <span className={styles.thumbnailLabel}>{thumbnailLabel}</span>
+        <span className={styles.thumbnailLabel} style={{color: `${thumbnailLabelColor}`}}>{thumbnailLabel}</span>
       )}
     </article>
   )

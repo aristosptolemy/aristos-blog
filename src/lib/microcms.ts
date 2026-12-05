@@ -88,7 +88,7 @@ export const getPages = cache(async (
 ): Promise<pages> => {
   const offset = (page - 1) * limit;
   const queries: Record<string, string | number> = {
-    fields: 'id,title,publishedAt,category,eyecatch,createdAt,slug,',
+    fields: 'id,title,publishedAt,category,eyecatch,createdAt,slug,,thumbnailLabel,thumbnailLabelColor',
     limit,
     offset,
     orders: '-publishedAt',

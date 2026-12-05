@@ -16,11 +16,8 @@
   position: absolute;
   right: 4px;
   bottom: 4px;
-  padding: 2px 8px;
   border-radius: 4px;
-  background-color: #1f2a37;
-  color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: bold;
   line-height: 1.4;
 }
