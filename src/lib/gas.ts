@@ -13,9 +13,6 @@ export const contactPost = async (
   });
 
   const json = await result.json();
-
-  console.log(json);
-
   return json;
 };
 

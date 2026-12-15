@@ -77,6 +77,10 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.field option {
+  background-color: #475569;
+}
+
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
