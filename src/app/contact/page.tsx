@@ -1,7 +1,33 @@
+'use client'
 import styles from './Styles.module.css'
 import Link from 'next/link'
+import { FormEvent } from "react";
+import { contactPost } from '@lib/gas'
 
 export default function Contact() {
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); // ページ再読み込みを防止
+
+    // name属性をもとにフォームの全データを取得
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      category: formData.get("category"),
+      pageUrl: formData.get("pageUrl"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+      agreement: formData.get("agreement"),
+    };
+
+    console.log("送信データ:", data);
+    contactPost(data)
+
+    // ここにAPI Route（/api/contact など）へのfetch処理を書く
+    // await fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) });
+  };
+
   return (
     <div className={styles.main}>
       <section className={styles.header}>
@@ -17,7 +43,7 @@ export default function Contact() {
         </p>
       </section>
 
-      <form className={styles.form}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <div className={styles.field}>
           <label htmlFor="name">
             お名前
@@ -138,7 +164,6 @@ export default function Contact() {
         <button
           type="submit"
           className={styles.submit}
-          disabled
         >
           送信する
         </button>
