@@ -21,11 +21,8 @@ export default function Contact() {
       agreement: formData.get("agreement"),
     };
 
-    console.log("送信データ:", data);
     contactPost(data)
 
-    // ここにAPI Route（/api/contact など）へのfetch処理を書く
-    // await fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) });
   };
 
   return (
