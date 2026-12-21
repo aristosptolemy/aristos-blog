@@ -1,81 +1,5 @@
 
 
-.main {
-  display: flex;
-  flex-direction: column;
-}
-
-.linkList {
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.link {
-  border-radius: 6px;
-  padding: 0.5rem;
-  color: #f1f5f9;
-  text-underline-offset: 4px;
-  transition:
-    color 0.2s ease-in-out,
-    background-color 0.3s ease
-  ;
-}
-
-.link:hover {
-  background-color: #1e293b;
-  color: #38bdf8;
-}
-
-.topArea {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-width: 0;
-}
-
-.imgArea {
-  display: flex;
-  min-width: 0;
-}
-
-.img {
-  display: flex;
-  width: 100%;
-  aspect-ratio: 38 / 9;
-  object-fit: cover;
-}
-
-.updateArea {
-  display: flex;
-  justify-content: end;
-  padding-right: 1rem;
-  gap: 8px;
-  min-width: 0;
-}
-
-
-
-.content {
-  display: flex;
-  flex-direction: column;
-}
-
-.Title {
-  margin-top: 2rem;
-  font-size: 1.75rem;
-  font-weight: 700;
-  min-width: 0;
-  font-size: clamp(1.625rem, 1.25rem + 0.75vw, 2rem);
-  font-weight: 700;
-  padding: 8px 12px;
-  margin: 1.5rem 0 1.25rem;
-  border-bottom: 4px solid #4a78b5;
-  background-color: #00255c;
-  min-width: 0;
-}
-
 
 
 /* microCMSのリッチテキスト用スタイル設定 */
@@ -83,59 +7,61 @@
   line-height: 1.7;
   display: flex;
   flex-direction: column;
-}
-
-
-
-.richText h1 {
-  font-size: clamp(1.625rem, 1.25rem + 0.75vw, 2rem);
-  font-weight: 700;
-  padding: 8px 12px;
-  margin: 1.5rem 0 1.25rem;
-  text-align: center;
-  border-bottom: 4px solid #4a78b5;
-  background-color: #00255c;
+  color: var(--text-primary);
   min-width: 0;
+  font-family: var(--font-main);
 }
 
 .richText h2 {
-  font-size: clamp(1.375rem, 1.125rem + 0.5vw, 1.625rem);
-  font-weight: 700;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  font-weight: 600;
   border-bottom: 1px solid var(--border-color, #333);
+  font-family: var(--font-title);
+  letter-spacing: 0.04em;
 
   padding: 0.5rem 0.75rem;
-  margin: 1.5rem 0 1.25rem;
-  border-left: 4px solid #4a78b5;
-  background-color: #00255c;
+  margin: 3rem 0 1.25rem;
   min-width: 0;
-
 }
 
 .richText h3 {
-  font-size: 1.375rem;
-  margin: 1.2rem 0.5rem 0.5rem 0.5rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin: 2.2rem 0.5rem 0.5rem 0.5rem;
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid #ddd;
   min-width: 0;
-
 }
 
 .richText h4 {
-  font-size: 1.175rem;
+  font-size: 0.96875rem;
   margin: 1.5rem 0.75rem 0.25rem 0.75rem;
   padding: 0.25rem 0.75rem;
   min-width: 0;
-
 }
 
 .richText h5 {
   font-size: 1rem;
-
 }
 
 .richText p {
   margin: 0.5rem 2rem;
   min-width: 0;
+  font-size: 0.96875rem;
+}
+
+@media (min-width: 768px) {
+  .richText p {
+    font-size: 1rem;
+  }
+
+  .richText h3 {
+    font-size: 1.125rem;
+  }
+
+  .richText h4 {
+    font-size: 1rem;
+  }
 }
 
 .richText hr {
@@ -149,6 +75,7 @@
   padding-inline-start: 1.5em;
   overflow-wrap: anywhere;
   min-width: 0;
+  margin-left: 2rem;
 }
 
 .richText :is(ul, ol) {
@@ -181,25 +108,6 @@
 
 
 
-/* 
-.richText pre {
-  display: flex;
-  background-color: #121212;
-  border-radius: 6px;
-  overflow-x: hidden;
-  padding: 0 1rem;
-  margin: 1rem 0.5rem;
-}
- */
-/* .richText pre code {
-  font-size: 1rem;
-  scrollbar-color: #475569 #121212;
-  scrollbar-width: thin;
-  overflow-x: auto;
-  padding: 1rem;
-} */
-
-
 
 .richText figure {
   max-width: 100%;
@@ -216,7 +124,6 @@
 }
 
 .richText a {
-  color: #f1f5f9;
   text-underline-offset: 4px;
   transition:
     color 0.2s ease-in-out
@@ -232,11 +139,8 @@
 /* セル共通 */
 .richText th,
 .richText td {
-  border: 1px solid #334155;
+  border: 1px solid var(--border-subtle);
   padding: 0.25rem 0.75rem;
-  background-color: #0f172a;
-  color: #e2e8f0;
-
 }
 
 .richText th p,
@@ -248,21 +152,17 @@
 
 /* ヘッダー */
 .richText th {
-  background-color: #1e293b;
+  background-color: var(--bg-surface);
   font-size: 1.125rem;
   font-weight: 600;
-  color: #f8fafc;
-
 }
 
 /* 偶数行の背景 */
-.richText tbody tr:nth-child(even) {
-  background-color: #162032;
-}
+
 
 /* ホバー */
 .richText tbody tr:hover {
-  background-color: #eef4ff;
+  background-color: var(--select-bg-hover);
 }
 
 
@@ -271,13 +171,18 @@
 .codeBlock {
   position: relative;
 
-  background-color: #1e293b;
+  /* background-color: #1e293b; */
 
-  border: 1px solid #334155;
-  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
 
   overflow: hidden;
-  margin-block: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+
+  
 }
 
 .codeHeader {
@@ -287,16 +192,13 @@
 
   padding-right: 0.75rem;
 
-  background-color: rgba(100, 116, 139, 0.08);
-  border-bottom: 1px solid #334155;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
 }
 
 .codeBlock pre {
-  font-family:
-    var(--font-code),
-    Consolas,
-    monospace;
-  
+  font-family: var(--font-code);
   font-variant-ligatures: none;
 
   margin: 0;
@@ -311,8 +213,9 @@
   overflow-x: auto;
 
   scrollbar-width: thin;
-  scrollbar-color: #475569 #1e293b;
+  scrollbar-color: var(--text-muted) var(--bg-surface);;
   
+  min-width: 0;
 }
 
 

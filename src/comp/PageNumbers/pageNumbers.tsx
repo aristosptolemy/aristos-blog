@@ -30,43 +30,77 @@ export default function PageNumbers({
   }
 
 
+
+
   return (
     <div className={styles.main}>
       <div className={styles.firstPage}>
-        {pageNum !== startNum && (
+        {pageNum - 1 >= 1 && (
           <Link
             className={styles.PageArea}
-            href={`/${slug}`}
+            href={`/${slug}/page/${pageNum - 1}`}
           >
-            <ArrowBackIosNewIcon/>
+            ＜
           </Link>
         )}
       </div>
-      <div className={styles.pagesArea}>
-        {pages.map((row, index) => (
-          <div key={index}>
-            {row.page == pageNum ? (
-              <span className={styles.PageArea}>
-                {row.page}
-              </span>
-            ) : (
-              <Link
-                className={styles.PageArea}
-                href={`/${slug}/${row.page}`}
-              >
-                {row.page}
-              </Link>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className={styles.firstPage}>
-        {pageNum !== lastNum && (
+
+      {pageNum - 1 > 1 && (
+        <div className={styles.pagesArea}>
           <Link
-            className={styles.PageArea}
-            href={`/${slug}/${lastNum}`}
+            className={`${styles.PageArea} ${styles.PageLink}`}
+            href={`/${slug}`}
           >
-            <ArrowForwardIosIcon/>
+            1
+          </Link>
+          <p>...</p>
+        </div>
+      )}
+
+      <div className={styles.pagesArea}>
+        {pageNum - 1 >= 1 && (
+          <Link
+            className={`${styles.PageArea} ${styles.PageLink}`}
+            href={`/${slug}/page/${pageNum - 1}`}
+          >
+            {pageNum - 1}
+          </Link>
+        )}
+
+        <span className={styles.PageArea}>
+          {pageNum}
+        </span>
+
+        {pageNum + 1 <= lastNum && (
+          <Link
+            className={`${styles.PageArea} ${styles.PageLink}`}
+            href={`/${slug}/page/${String(pageNum + 1)}`}
+          >
+            {pageNum + 1}
+          </Link>
+        )}
+
+      </div>
+
+      {pageNum + 1 < lastNum && (
+        <div className={styles.pagesArea}>
+          <p>...</p>
+          <Link
+            className={`${styles.PageArea} ${styles.PageLink}`}
+            href={`/${slug}/page/${lastNum}`}
+          >
+            {lastNum}
+          </Link>
+        </div>
+      )}
+
+      <div className={styles.firstPage}>
+        {pageNum + 1 <= lastNum && (
+          <Link
+            className={`${styles.PageArea} ${styles.PageLink}`}
+            href={`/${slug}/page/${pageNum + 1}`}
+          >
+            ＞
           </Link>
         )}
       </div>

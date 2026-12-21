@@ -1,7 +1,8 @@
 //import Link from "next/link";
 import styles from "./page.module.css";
 import {
-  getTopCategorySections
+  getTopCategorySections,
+  getPages
 } from '@/lib/microcms';
 
 //import Image from 'next/image'
@@ -12,86 +13,54 @@ import ResponsiveAd from '@ad/ResponsiveAd'
 
 import BlogRow from '@/comp/BlogRow/BlogRow';
 
-import { Fragment } from 'react';
+//import { Fragment } from 'react';
 
 import { AdsDatas } from '@lib/Ads'
 
-import Thumbnail from '@comp/Thumbnail/Thumbnail'
+//import Thumbnail from '@comp/Thumbnail/Thumbnail'
+import Hero from '@comp/Hero/Hero'
+
+
 
 
 export default async function Home() {
-  const categoryPages = await getTopCategorySections()
+  //const categoryPages = await getTopCategorySections()
+  const Pages = await getPages()
 
   return (
     <div className={styles.page}>
-      <div className={styles.category}>
-        {categoryPages.map((row) => (
-          <Fragment key={row.id}>
-            {row.posts.length !== 0 && (
-              <section
-                key={row.id}
-                className={styles.blogsArea}
-              >
-                <div className={styles.categoryNameArea}>
-                  <h2 className={styles.categoryName}>{row.name}</h2>
-                  <a
-                    className={styles.slug}
-                    href={`/${row.slug}`}
-                    aria-label={`${row.name}の記事一覧`}
-                  >
-                    もっと見る
-                    <ArrowForwardIosIcon sx={{ fontSize: '1.25rem' }}/>
-                  </a>
-                </div>
-
-                <div
-                  className={styles.pagesSP}
-                >
-                  {row.posts.slice(0, 4).map((page) => (
-                    <article className={styles.blogRow} key={page.id}>
-                      <BlogRow pageData={page} />
-                    </article>
-                  ))}
-                </div>
-
-                <div className={styles.pages}>
-                  {row.posts.slice(0, 4).map((page) => (
-                    <article key={page.id}>
-                      <a
-                        className={styles.pageItem}
-                        href={`/${row.slug}/${page.slug}`}
-                      >
-                        <div className={styles.thumbnailArea}>
-                          <Thumbnail page={page}/>
-                        </div>
-                        
-                        <div className={styles.titles}>
-                          <h3 className={styles.title}>{page.title}</h3>
-                          
-                          <div className={styles.publishedArea}>
-                            <span className={styles.publishedTitle}>公開日:</span>
-                            <time
-                              dateTime={page.publishedAt}
-                              className={styles.publishedAt}
-                            >
-                              {new Date(page.publishedAt).toLocaleDateString('ja-JP', {
-                                timeZone: 'Asia/Tokyo',
-                                year: 'numeric',
-                                month: '2-digit',
-                                day: '2-digit',
-                              }).replaceAll('/', '-')}
-                            </time>
-                          </div>
-                        </div>
-                      </a>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            )}
-          </Fragment>
-        ))}
+      <div>
+        <Hero/>
       </div>
+
+      <div className={styles.category}>
+        <section
+          className={styles.blogsArea}
+        >
+          <div className={styles.categoryNameArea}>
+            <h2 className={styles.categoryName}>新着記事</h2>
+            <a
+              className={styles.slug}
+              href={`/blog`}
+              aria-label={`すべての記事一覧`}
+            >
+              もっと見る
+              <ArrowForwardIosIcon sx={{ fontSize: '1.25rem' }}/>
+            </a>
+          </div>
+          <ul
+            className={styles.pagesSP}
+          >
+            {Pages.contents.slice(0,8).map((page) => (
+              <li className={styles.blogRow} key={page.id}>
+                <BlogRow pageData={page} />
+              </li>
+            ))}
+          </ul>
+
+        </section>
+      </div>
+
 
       <div className={styles.PCADArea}>
         <ResponsiveAd

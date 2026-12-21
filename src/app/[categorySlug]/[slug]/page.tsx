@@ -10,7 +10,6 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 
 import CommentWrapper from '@comp/Comment/CommentWrapper'
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 import { SITE_CONFIG } from '@config/site';
 
@@ -28,7 +27,6 @@ import TableOfContents from '@comp/TableOfContents/TableOfContents';
 import BlogRow from '@/comp/BlogRow/BlogRow';
 
 
-import { Fragment } from 'react';
 const adDatas: Ad[] = AdsDatas
 
 
@@ -127,12 +125,21 @@ export default async function Page({
 
   const { html, toc } = generateToc(page.content ?? '');
 
+  console.log(page)
+
+  const publishedAt = new Date(page.publishedAt).toLocaleDateString('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).replaceAll('/', '.')
+
   const lastUpdate = new Date(page.updatedAt).toLocaleDateString('ja-JP', {
     timeZone: 'Asia/Tokyo',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).replaceAll('/', '-')
+  }).replaceAll('/', '.')
 
   const articleUrl = `${BASE_URL}/${categorySlug}/${slug}`;
 
@@ -173,7 +180,6 @@ export default async function Page({
   };
 
   const pages = await getLatestPages(page.category.id, page.id)
-  console.log(pages)
 
   return (
     <div className={styles.main}>
@@ -190,28 +196,39 @@ export default async function Page({
               href='/'
               className={styles.link}
             >ホーム</Link>
-            <ArrowForwardIosIcon/>
+            ＞
             <Link
               href={`/${page.category.slug}`}
               className={styles.link}
             >{page.category.name}</Link>
-            <ArrowForwardIosIcon/>
+            ＞
           </div>
-
-          <div className={styles.updateArea}>
-            <div className={styles.updateLabel}>
-              最終更新日時:
-            </div>
-            <div className={styles.updatedAt}>
-              {lastUpdate}
-            </div>
-          </div>
-
         </div>
         
         <h1 className={styles.Title}>
           {page.title}
         </h1>
+
+        <div className={styles.dates}>
+          <div className={styles.updateArea}>
+            <div className={styles.updateLabel}>
+              公開:
+            </div>
+            <time className={styles.updatedAt}>
+              {publishedAt}
+            </time>
+          </div>
+          <p>/</p>
+          <div className={styles.updateArea}>
+            <div className={styles.updateLabel}>
+              更新:
+            </div>
+            <time className={styles.updatedAt}>
+              {lastUpdate}
+            </time>
+          </div>
+        </div>
+        
 
         {(page.products?.length ?? 0) > 0 && (
           <p className={styles.affiliateNotice}>
@@ -238,7 +255,7 @@ export default async function Page({
           <h2 id="related-heading">関連記事</h2>
           <ul className={styles.list}>
             {pages.map((row) => (
-              <li key={row.id}>
+              <li key={row.id} className={styles.li}>
                 <BlogRow pageData={row} />
               </li>
             ))}

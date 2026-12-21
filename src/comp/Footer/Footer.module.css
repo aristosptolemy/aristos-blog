@@ -1,20 +1,18 @@
 .footer {
   width: 100%;
   margin-top: auto;
-  background-color: rgba(100, 116, 139, 0.05);
-  border-top: 1px solid rgba(100, 116, 139, 0.2);
+  background-color: var(--bg-surface);
+  font-family: var(--font-title);
 }
 
 .container {
   display: grid;
   grid-template-columns: 2fr 1fr 1.5fr;
   gap: 3rem;
-
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
   padding: 2rem;
-
   box-sizing: border-box;
 }
 

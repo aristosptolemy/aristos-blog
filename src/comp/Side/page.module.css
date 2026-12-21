@@ -31,9 +31,9 @@
 .categories {
   display: flex;
   flex-direction: column;
-  border: 1px solid #334155;
+  /* border: 1px solid #334155;
   background-color: #334155;
-  gap: 1px;
+  gap: 1px; */
 }
 
 .categoryLink {
@@ -47,14 +47,16 @@
     background-color 0.2s ease-in-out,
     color 0.2s ease-in-out
   ;
-  color: #94a3b8;
+  color: var(--text-primary);
   text-decoration: none;
-  background-color: #0f172a;
+  background-color: var(--bg-surface);
+  
 }
 
 .categoryLink:hover {
-  background-color: #1e293b;
-  color: #f8fafc;
+  /* background-color: #1e293b;
+  color: #f8fafc; */
+  color: var(--accent-primary);
 }
 
 .nameArea {

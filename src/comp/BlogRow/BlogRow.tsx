@@ -26,17 +26,20 @@ export default function BlogRow({
         <div className={styles.titleArea}>
           <div className={styles.publishedArea}>
             <span className={styles.publishedTitle}>公開日:</span>
-            <time
-              dateTime={pageData.publishedAt}
-              className={styles.createdAt}
-            >
-              {new Date(pageData.publishedAt).toLocaleDateString('ja-JP', {
-                timeZone: 'Asia/Tokyo',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-              }).replaceAll('/', '-')}
-            </time>
+            <div className={styles.createdAt}>
+              <time
+                dateTime={pageData.publishedAt}
+                className={styles.createdAt}
+              >
+                {new Date(pageData.publishedAt).toLocaleDateString('ja-JP', {
+                  timeZone: 'Asia/Tokyo',
+                  year: 'numeric',
+                  month: '2-digit',
+                  day: '2-digit',
+                }).replaceAll('/', '.')}
+              </time>
+            </div>
+
           </div>
           <h3 className={styles.title}>{pageData.title}</h3>
         </div>

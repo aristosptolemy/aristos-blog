@@ -4,6 +4,7 @@
   margin-inline: auto;
   padding: 2rem 1rem;
   box-sizing: border-box;
+  font-family: var(--font-title);
 }
 
 .header {
@@ -69,7 +70,7 @@
   width: 100%;
   padding: 0.75rem;
   border: 1px solid #94a3b8;
-  border-radius: 6px;
+  border-radius: 2px;
   background-color: transparent;
   color: inherit;
   font: inherit;
@@ -77,16 +78,21 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+
 .field option {
-  background-color: #475569;
+  background-color: var(--select-bg-color);
+}
+
+.field option:hover {
+  background-color: var(--select-bg-hover);
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  /* border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); */
 }
 
 .field textarea {
@@ -131,8 +137,8 @@
   padding: 0.875rem;
   border: none;
   border-radius: 6px;
-  background-color: #2563eb;
-  color: #fff;
+  background-color: var(--button-color);
+  color: var(--button-text-color);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -140,7 +146,7 @@
 }
 
 .submit:hover:not(:disabled) {
-  background-color: #1d4ed8;
+  background-color: var(--accent-primary-hover);
 }
 
 .submit:disabled {

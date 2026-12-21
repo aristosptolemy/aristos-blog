@@ -1,18 +1,19 @@
 .toc {
-  background-color: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 8px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle-header);
+  border-radius: 4px;
   padding: 1.25rem;
-  margin-block: 1.5rem;
-  max-width: 600px;
-  min-width: 310px;
-  margin: auto;
+  max-width: 400px;
+  min-width: 0px;
+  margin: 2rem auto 0;
+  width: 100%;
 }
 
 .title {
   font-size: 1.125rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
+  font-family: var(--font-title);
 }
 
 .list {
@@ -22,16 +23,18 @@
 
 .list li {
   margin-block: 0.5rem;
-  color: #94a3b8;
+  color: var(--text-primary);
 }
 
 .list a {
-  color: #cbd5e1;
+  color: var(--text-muted);
   text-decoration: none;
+  transition: text-decoration 0.3s ease-in-out;
+  white-space: wrap;
 }
 
 .list a:hover {
-  color: #38bdf8;
+  color: var(--accent-primary);
   text-decoration: underline;
 }
 

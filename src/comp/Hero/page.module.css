@@ -1,0 +1,65 @@
+.main {
+  display: flex;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  font-family: var(--font-title);
+}
+
+.HeroArea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1000px;
+  gap: 1.5rem;
+}
+
+.image {
+  flex-shrink: 0;
+}
+
+.profileIcon {
+  display: block; /* 下にできるわずかな隙間を防ぐ */
+}
+
+.aboutCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.kicker::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: var(--accent-primary); /* 見せたい色に変更 */
+}
+
+.aboutTitle {
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  font-family: var(--font-title);
+  line-height: 1.4;
+  word-break: auto-phrase;
+}
+
+.introduction {
+  max-width: 600px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+@media (width >= 768px) {
+  .HeroArea {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}

@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@config/site';
-import { notFound } from 'next/navigation';
+import {
+  notFound,
+  permanentRedirect
+ } from 'next/navigation';
 import CategoryPageList from '@comp/CategoryList/CategoryList';
 import { getCategoryPageData } from '@lib/categoryPage';
 
@@ -103,6 +106,10 @@ export default async function CategoryPaginatedPage({
   const { categorySlug, pageNumber } = await params;
 
   const currentPage = Number(pageNumber);
+
+  if (currentPage === 1) {
+    permanentRedirect(`/${categorySlug}`);
+  }
 
   if (!Number.isInteger(currentPage) || currentPage < 2) {
     notFound();

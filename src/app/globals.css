@@ -1,18 +1,63 @@
+/* カラーなどの変数化 */
+/* ルール: 先頭は必ずハイフン2つ（--）で始める */
+
 :root {
+  /* 背景（紙面） */
+  --bg-header: #F5F3EE;
+  --bg-base: #F5F3EE;        /* 温かみのあるオフホワイト */
+  --bg-surface: #efeae0;     /* サイドやボックス用のわずかに濃い紙 */
+
+  /* 文字（インク） */
+  --text-primary: #2c2a25;   /* 少し茶みのある濃いインク色 */
+  --text-muted: #6e695f;     /* 日付・カテゴリなど */
+  --text-selected: #181714;
+
+  /* 罫線・区切り */
+  --border-subtle: #ded8cb;  /* 控えめな区切り線 */
+  --border-subtle-header: #e6e1d6;
+  --border-strong: #3d3a34;  /* セクション区切り用の濃い線 */
+
+  /* アクセント */
+  --accent-primary: #2e4a62; /* くすんだインクブルー（リンクやホバー） */
+  --bg-hover: rgba(44, 42, 37, 0.05);   /* 汎用（リンク・リスト・ナビ） */
+  --bg-hover-paper: #e5ded0;            /* 紙の質感を残したいカード等 */
+  --accent-primary-hover: #1f3548;      /* 塗りボタンのホバー */
+
+  --select-bg-color: #FDFBF7;
+  --select-bg-hover: #EFECE4;
+
+  --input-bg-base: #fffdf9;
+  --button-color: #24221f;
+  --button-text-color: #FDFBF7;
+
+  /* フォント指定 */
+  --font-main: Inter, 'Noto Sans JP', sans-serif;
+  --font-title: 'Noto Serif JP', sans-serif;
+  --font-category: 'IBM Plex Mono', 'JetBrains Mono', sans-serif;
+  --font-code: 'JetBrains Mono', sans-serif;
 
 }
+
+
+
+
+
 html {
   height: 100%;
-  background-color: #0f172a;
-  color: #f1f5f9;
+  color: var(--text-primary);
   font-family: 'Noto Sans JP', sans-serif;
+  background-color: var(--bg-base);
 }
+
+
+
 
 html,
 body {
   display: flex;
   flex-direction: column;
 }
+
 
 
 * {

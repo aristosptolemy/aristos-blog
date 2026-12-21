@@ -1,14 +1,16 @@
 .main {
   width: 100%;
   margin-top: 3rem;
+  padding: 2rem;
 }
 
 .commentArea {
   width: 100%;
-  max-width: 800px;
+  max-width: 1000px;
   margin-inline: auto;
   padding: 1.5rem;
   box-sizing: border-box;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .box {
@@ -25,10 +27,10 @@
 .comment,
 .name {
   box-sizing: border-box;
-  background-color: #1a2335;
-  color: #e2e8f0;
-  border: 1px solid #334155;
-  border-radius: 6px;
+  background-color: var(--button-text-color);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-subtle-header);
+  border-radius: 4px;
   padding: 0.75rem;
   font: inherit;
   outline: none;
@@ -75,22 +77,28 @@
 /* 入力時 */
 .comment:focus,
 .name:focus {
-  border-color: #60a5fa;
-  background-color: #1e293b;
+  /* border-color: #60a5fa;
+  background-color: #1e293b; */
+}
+
+
+.commentTitle {
+  font-family: var(--font-title);
 }
 
 /* 投稿ボタン */
 .names button {
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--button-color);
+  color: var(--button-text-color);
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 0.75rem 1.25rem;
   font: inherit;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease;
+  margin-left: auto;
 }
 
 .names button:hover {

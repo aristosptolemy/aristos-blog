@@ -1,6 +1,6 @@
 .thumbnailArea {
   position: relative;
-  width: 160px;
+  width: clamp(100px, 100px + 2.5vw, 160px);
   aspect-ratio: 1200 / 630;
   overflow: hidden;
 }
@@ -17,7 +17,7 @@
   right: 4px;
   bottom: 4px;
   border-radius: 4px;
-  font-size: 0.9rem;
+  font-size: clamp(0.6rem, 1.2vw, 0.7rem);
   font-weight: bold;
   font-family: "Noto Serif JP";
   line-height: 1.4;

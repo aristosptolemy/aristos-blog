@@ -4,7 +4,9 @@ import {
   getAllCategories
 } from '@/lib/microcms';
 
-import { notFound } from 'next/navigation';
+import {
+  notFound, permanentRedirect
+} from 'next/navigation';
 
 import CategoryPageList from '@comp/CategoryList/CategoryList'
 
@@ -44,6 +46,7 @@ export const metadata: Metadata = {
 
 export async function generateStaticParams() {
   const pages = await getPages();
+  
   const params: { pageNumber: string }[] = [];
 
   const totalPages = Math.ceil(pages.totalCount / pages.limit)
@@ -68,9 +71,15 @@ export default async function CategoryPaginatedPage({
   const currentPage = Number(pageNumber);
 
   // 数値でない、または1未満の場合は404
-  if (Number.isNaN(currentPage) || currentPage < 1) {
+  if (currentPage === 1) {
+    permanentRedirect('/blog');
+  }
+
+  if (Number.isNaN(currentPage) || currentPage < 2) {
     notFound();
   }
+
+
 
   const pages = await getPages('', currentPage);
   const categories = await getAllCategories()
@@ -82,7 +91,7 @@ export default async function CategoryPaginatedPage({
   }
 
   const startNum = currentPage - 2 <= 0 ? 1 : currentPage - 2
-  const endPages = totalPages <= 3 ? totalPages : 3
+  const endPages = Math.min(startNum + 2, totalPages)
 
   const categoryData = {
     id: '',

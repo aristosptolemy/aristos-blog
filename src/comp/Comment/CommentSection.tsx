@@ -55,6 +55,20 @@ export default function CommentArea ({
     <div className={styles.main}>
       <div className={styles.commentArea}>
         <form className={styles.box} onSubmit={handleSubmit}>
+          <div className={styles.commentTitle}>
+            <h3>コメントを残す</h3>
+          </div>
+          
+          <div className={styles.names}>
+            <input
+              className={styles.name}
+              name='name'
+              type='text'
+              placeholder="ハンドルネーム（任意）"
+              aria-label="投稿者名"
+            />
+          </div>
+
           <div className={styles.textArea}>
             <textarea
               className={styles.comment}
@@ -65,20 +79,17 @@ export default function CommentArea ({
               required
             />
           </div>
-          <div className={styles.names}>
-            <input
-              className={styles.name}
-              name='name'
-              type='text'
-              placeholder="ハンドルネーム（任意）"
-              aria-label="投稿者名"
-            />
+
+          <div
+            className={styles.names}
+          >
             <button
               type='submit'
             >
               コメントを投稿
             </button>
           </div>
+
         </form>
       </div>
       <div className={styles.commentsArea}>

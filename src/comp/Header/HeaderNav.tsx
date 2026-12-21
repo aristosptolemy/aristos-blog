@@ -24,6 +24,7 @@ export default function HeaderNav({ categories }: Props) {
   const closeMenu = () => {
     setOpen(false)
   }
+  
 
   useEffect(() => {
     if (!open) return

@@ -9,13 +9,14 @@
 .thumbnail {
   width: auto;
   height: auto;
-  width: 160px;
-  height: 90px;
+  width: clamp(100px, 100px + 1.2vw, 160px);
   object-fit: contain;
+
 }
 
 .thumbnailArea {
-  min-width: 160px;
+  display: flex;
+  align-items: center;
   width: 160px;
   height: 90px;
 }
@@ -36,20 +37,21 @@
   width: 100%;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid #1e293b;
-  border-radius: 6px;
-  color: #f1f5f9;
+
+  color: var(--text-primary);
   transition:
     color 0.2s ease-in-out,
-    border-color 0.2s ease-in-out
+    border-color 0.2s ease-in-out,
+    background-color 0.3s ease-in-out
   ;
   text-decoration: none;
 }
 
 .pageItem:hover,
 .pageItem:focus-visible {
-  color: #38bdf8;
-  border-color: #334155;
+  color: var(--accent-primary);
+  /* border-color: var(--accent-primary); */
+  background-color: var(--bg-hover);
 }
 
 .titleArea {
@@ -59,21 +61,24 @@
 }
 
 
+
 .title {
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow-wrap: anywhere;
+  font-family: var(--font-title);
 }
 
 .publishedArea {
   display: flex;
   gap: 0.5rem;
-  font-size: 1rem;
+  font-size: clamp(0.5rem, 0.75rem + 1.2vw, 1rem);
+  color: var(--text-muted);
+  font-family: var(--font-category);
 }
 
-.publishedTitle,
 .createdAt {
-  color: 	#e2e8f0;
+  margin-top: auto
 }

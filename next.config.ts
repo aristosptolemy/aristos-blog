@@ -7,6 +7,7 @@ initOpenNextCloudflareForDev();
 const nextConfig: NextConfig = {
   /* config options here */
   // output: "export",
+  allowedDevOrigins: ['192.168.1.8'],
   images: {
     unoptimized: true,
   },

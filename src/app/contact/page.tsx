@@ -9,7 +9,6 @@ export default function Contact() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); // ページ再読み込みを防止
 
-    // name属性をもとにフォームの全データを取得
     const formData = new FormData(e.currentTarget);
     const data = {
       name: formData.get("name"),

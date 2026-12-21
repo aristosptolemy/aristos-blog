@@ -61,9 +61,9 @@ export default function CategoryMenu({
         aria-controls="category-menu"
       >
         Categories
-
-        <KeyboardArrowDownIcon
-          className={`${styles.arrow} ${open ? styles.rotate : ''}`}
+        <span
+          className={`${styles.icon} ${open ? styles.iconOpen : ""}`}
+          aria-hidden="true"
         />
       </button>
       <div

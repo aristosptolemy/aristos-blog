@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AppRouterCacheProvider>
           <Header/>
           <div className={styles.mains}>
-            <Side/>
+            {/* <Side/> */}
             <main className={styles.main}>{children}</main>
           </div>
           <Footer/>

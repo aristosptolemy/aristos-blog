@@ -44,7 +44,11 @@ export default function CategoryPageList({
         aria-label="記事カテゴリ"
       >
         <a
-          className={styles.category}
+          className={`${styles.category} ${
+            'blog' === categorySlug
+              ? styles.selected
+              : ''
+          }`}
           href="/blog"
         >
           すべて
@@ -76,9 +80,9 @@ export default function CategoryPageList({
         </h1>
 
         {pages.contents.map((row) => (
-          <div key={row.id}>
+          <article key={row.id} className={styles.blogRow} >
             <BlogRow pageData={row} />
-          </div>
+          </article>
         ))}
       </div>
 
