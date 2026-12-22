@@ -27,6 +27,9 @@ import TableOfContents from '@comp/TableOfContents/TableOfContents';
 import BlogRow from '@/comp/BlogRow/BlogRow';
 
 
+import Side from '@comp/Side/Side'
+
+
 const adDatas: Ad[] = AdsDatas
 
 
@@ -125,8 +128,6 @@ export default async function Page({
 
   const { html, toc } = generateToc(page.content ?? '');
 
-  console.log(page)
-
   const publishedAt = new Date(page.publishedAt).toLocaleDateString('ja-JP', {
     timeZone: 'Asia/Tokyo',
     year: 'numeric',
@@ -190,78 +191,91 @@ export default async function Page({
         }}
       />
       <article className={styles.content}>
-        <div className={styles.topArea}>
-          <div className={styles.linkList}>
-            <Link
-              href='/'
-              className={styles.link}
-            >ホーム</Link>
-            ＞
-            <Link
-              href={`/${page.category.slug}`}
-              className={styles.link}
-            >{page.category.name}</Link>
-            ＞
-          </div>
-        </div>
-        
-        <h1 className={styles.Title}>
-          {page.title}
-        </h1>
-
-        <div className={styles.dates}>
-          <div className={styles.updateArea}>
-            <div className={styles.updateLabel}>
-              公開:
+        <div className={styles.mainContent}>
+          <div className={styles.topArea}>
+            <div className={styles.linkList}>
+              <Link
+                href='/'
+                className={styles.link}
+              >ホーム</Link>
+              ＞
+              <Link
+                href={`/${page.category.slug}`}
+                className={styles.link}
+              >{page.category.name}</Link>
+              ＞
             </div>
-            <time className={styles.updatedAt}>
-              {publishedAt}
-            </time>
           </div>
-          <p>/</p>
-          <div className={styles.updateArea}>
-            <div className={styles.updateLabel}>
-              更新:
+          
+          <h1 className={styles.Title}>
+            {page.title}
+          </h1>
+
+          <div className={styles.dates}>
+            <div className={styles.updateArea}>
+              <div className={styles.updateLabel}>
+                公開:
+              </div>
+              <time className={styles.updatedAt}>
+                {publishedAt}
+              </time>
             </div>
-            <time className={styles.updatedAt}>
-              {lastUpdate}
-            </time>
+            <p>/</p>
+            <div className={styles.updateArea}>
+              <div className={styles.updateLabel}>
+                更新:
+              </div>
+              <time className={styles.updatedAt}>
+                {lastUpdate}
+              </time>
+            </div>
           </div>
-        </div>
-        
+          
 
-        {(page.products?.length ?? 0) > 0 && (
-          <p className={styles.affiliateNotice}>
-            本記事にはアフィリエイト広告が含まれています。
-          </p>
-        )}
-
-        <TableOfContents toc={toc} />
-
-        <div className={styles.ContentArea}>
-          {page.content && (
-            <RichText content={page.content} products={page.products} />
+          {(page.products?.length ?? 0) > 0 && (
+            <p className={styles.affiliateNotice}>
+              本記事にはアフィリエイト広告が含まれています。
+            </p>
           )}
-        </div>
 
-        {slug == 'web-color-palette' && (
-          <ColorPalette/>
-        )}
+          <TableOfContents toc={toc} />
+
+
+          <div className={styles.ContentArea}>
+            {page.content && (
+              <RichText content={page.content} products={page.products} />
+            )}
+          </div>
+
+          {slug == 'web-color-palette' && (
+            <ColorPalette/>
+          )}
+
+          {pages.length !== 0 && (
+            <section aria-labelledby="related-heading" className={styles.RelatedArticles}>
+              <h2 id="related-heading">関連記事</h2>
+              <ul className={styles.list}>
+                {pages.map((row) => (
+                  <li key={row.id} className={styles.li}>
+                    <BlogRow pageData={row} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+        </div>
+        
+        <div className={styles.tableOfContentsArea}>
+          <Side/>
+          <div className={styles.tableOfContents}>
+            <TableOfContents toc={toc} />
+          </div>
+        </div>
         
       </article>
 
-      {pages.length !== 0 && (
-        <section aria-labelledby="related-heading" className={styles.RelatedArticles}>
-          <h2 id="related-heading">関連記事</h2>
-          <ul className={styles.list}>
-            {pages.map((row) => (
-              <li key={row.id} className={styles.li}>
-                <BlogRow pageData={row} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+
 
 
       <div className={styles.PCADArea}>

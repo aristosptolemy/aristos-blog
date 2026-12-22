@@ -17,6 +17,24 @@ export default async function Side() {
 
   return (
     <aside className={styles.main}>
+      <h3>Categories</h3>
+
+      <div className={styles.categories}>
+        {categoryPages.map((row) => (
+          <a
+            key={row.id}
+            href={`/${row.slug}`}
+            className={styles.categoryLink}
+          >
+            <div className={styles.nameArea}>
+              <p>{row.name}</p>
+              <p>({row.count})</p>
+            </div>
+            ＞
+          </a>
+        ))}
+      </div>
+
       <div className={styles.profileArea}>
         <Image
           src='/images/profileIcon.jpg'
@@ -26,29 +44,16 @@ export default async function Side() {
           className={styles.profileIcon}
           unoptimized
         />
-        <div className={styles.Name}>
+        <p className={styles.Name}>
           {name}
-        </div>
+        </p>
         
       </div>
-      <div className={styles.Introduction}>
+
+      <p className={styles.Introduction}>
         {Introduction}
-      </div>
-      <div className={styles.categories}>
-        {categoryPages.map((row) => (
-          <a
-            key={row.id}
-            href={`/${row.slug}`}
-            className={styles.categoryLink}
-          >
-            <div className={styles.nameArea}>
-              <div>{row.name}</div>
-              <div>({row.count})</div>
-            </div>
-            <ArrowForwardIosIcon/>
-          </a>
-        ))}
-      </div>
+      </p>
+      
       <div className={styles.PCADArea}>
         <ResponsiveAd
           ads={[

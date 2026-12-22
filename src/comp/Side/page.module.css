@@ -1,19 +1,8 @@
 .main {
-  align-self: flex-start;
+  font-family: var(--font-title);
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
   gap: 1rem;
-  position: sticky;
-  top: 1rem;
-  max-width: 300px;
-  min-width: 300px;
-}
-
-@media (max-width: 768px) {
-  .main {
-    display: none;
-  }
 }
 
 .profileArea {
@@ -21,6 +10,7 @@
   align-items: center;
   gap: 1rem;
   font-size: 1.25rem;
+  margin-top: 1rem;
 }
 
 
@@ -31,32 +21,35 @@
 .categories {
   display: flex;
   flex-direction: column;
-  /* border: 1px solid #334155;
-  background-color: #334155;
-  gap: 1px; */
+  gap: 4px;
 }
 
 .categoryLink {
   display: flex;
   align-items: center;
-  font-size: 1.25rem;
+  font-size: 1rem;
   width: 100%;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
+  padding: 0.5rem;
   transition:
     background-color 0.2s ease-in-out,
     color 0.2s ease-in-out
   ;
   color: var(--text-primary);
   text-decoration: none;
-  background-color: var(--bg-surface);
-  
+  /* background-color: var(--bg-surface); */
+  border-bottom: 1px solid var(--border-subtle-header);
 }
 
 .categoryLink:hover {
   /* background-color: #1e293b;
   color: #f8fafc; */
   color: var(--accent-primary);
+}
+
+
+.categoryLink:last-child {
+  border-bottom: none;
 }
 
 .nameArea {
