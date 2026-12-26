@@ -27,8 +27,6 @@
 .category {
   color: var(--text-muted);
   text-decoration: none;
-  /* border: 1px solid var(--border-strong);
-  border-radius: 2rem; */
   padding: 0.5rem;
   transition:
     background-color 0.3s ease,
@@ -40,16 +38,10 @@
 .selected {
   color: var(--text-selected);
   text-decoration: none;
-  /* border: 1px solid #2f405c;
-  border-radius: 2rem; */
   font-weight: bold;
-  /* background-color: #334155;
-  border-color: #64748b; */
 }
 
 .category:hover {
-  /* background-color: var(--bg-hover-paper);
-  border-color: var(--accent-primary); */
   color: var(--accent-primary);
 }
 

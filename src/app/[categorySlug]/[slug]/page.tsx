@@ -34,9 +34,6 @@ const adDatas: Ad[] = AdsDatas
 
 
 
-
-
-
 type Props = {
   params: Promise<{
     categorySlug: string;
@@ -192,6 +189,7 @@ export default async function Page({
       />
       <article className={styles.content}>
         <div className={styles.mainContent}>
+
           <div className={styles.topArea}>
             <div className={styles.linkList}>
               <Link
@@ -212,6 +210,7 @@ export default async function Page({
           </h1>
 
           <div className={styles.dates}>
+            
             <div className={styles.updateArea}>
               <div className={styles.updateLabel}>
                 公開:

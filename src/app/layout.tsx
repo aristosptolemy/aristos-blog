@@ -8,7 +8,6 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import styles from './layout.module.css'
 import Header from '@header/Header'
 import Footer from '@footer/Footer'
-import Side from '@side/Side'
 
 import { SITE_CONFIG } from '@config/site';
 
@@ -52,13 +51,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ja"
       className={`${geistSans.variable} ${geistMono.variable} ${jetbrainsMono.variable}`}
-
     >
       <body>
         <AppRouterCacheProvider>
           <Header/>
           <div className={styles.mains}>
-            {/* <Side/> */}
             <main className={styles.main}>{children}</main>
           </div>
           <Footer/>
