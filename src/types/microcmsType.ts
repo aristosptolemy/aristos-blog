@@ -20,12 +20,20 @@ export interface blogPage {
   title: string;
   description: string;
   content?: string;
+  tag: Tag[];
   publishedAt: string;
   updatedAt: string;
   createdAt: string;
   products?: Product[];
   thumbnailLabel?: string;
   thumbnailLabelColor?: string;
+}
+
+export type Tag = {
+  id: string;
+  tagName: string;
+  slug: string;
+  description: string;
 }
 
 export type Pages = {

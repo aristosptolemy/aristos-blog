@@ -1,0 +1,16 @@
+/* タグ単体（リンクなし段階：控えめなメタ情報として表示） */
+.tagName {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-family: var(--font-category);
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+/* 将来リンク化したときに追加する用 */
+/* .tagName:hover {
+  cursor: pointer;
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+} */

@@ -1,10 +1,10 @@
 import styles from './page.module.css'
 import Image from 'next/image'
 
-import type { blogPage } from '@/types/microcmsType'
+import type { LatestPages } from '@lib/microcms'
 
 interface BlogRow {
-  page: blogPage
+  page: LatestPages
 }
 
 export default function Thumbnail({ page }: BlogRow) {

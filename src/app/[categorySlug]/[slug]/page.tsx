@@ -24,6 +24,8 @@ import { AdsDatas } from '@lib/Ads'
 import { generateToc } from '@/lib/generateToc';
 import TableOfContents from '@comp/TableOfContents/TableOfContents';
 
+import Tag from '@comp/Tags/tag'
+
 import BlogRow from '@/comp/BlogRow/BlogRow';
 
 
@@ -179,6 +181,8 @@ export default async function Page({
 
   const pages = await getLatestPages(page.category.id, page.id)
 
+  const Tags = page.tag
+
   return (
     <div className={styles.main}>
       <script
@@ -249,6 +253,12 @@ export default async function Page({
           {slug == 'web-color-palette' && (
             <ColorPalette/>
           )}
+
+          <div className={styles.TagsArea}>
+            {Tags.map((row) => (
+              <Tag key={row.id} data={row}/>
+            ))}
+          </div>
 
           {pages.length !== 0 && (
             <section aria-labelledby="related-heading" className={styles.RelatedArticles}>

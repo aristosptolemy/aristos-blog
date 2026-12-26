@@ -234,6 +234,7 @@ export type LatestPages = {
   createdAt: string;
   thumbnailLabel?: string;
   thumbnailLabelColor?: string;
+  
 }
 
 export const getLatestPages = cache(

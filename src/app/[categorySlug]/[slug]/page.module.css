@@ -150,6 +150,16 @@
   }
 }
 
+/* 記事下タグエリア */
+.TagsArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.25rem 2rem;
+}
 
 .PCADArea {
   width: 100%;

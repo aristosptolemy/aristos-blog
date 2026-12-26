@@ -90,10 +90,6 @@ export default function ResponsiveAd({ ads }: Props) {
     return () => observer.disconnect();
   }, [ads]);
 
-  useEffect(() => {
-    console.log(selectedAd)
-  }, [selectedAd])
-
   return (
     <div ref={ref} className={styles.container}>
       {(selectedAd && !isExcluded) && (
